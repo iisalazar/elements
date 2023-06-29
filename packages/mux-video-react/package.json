@@ -1,7 +1,7 @@
 {
   "name": "@mux/mux-video-react",
-  "version": "0.7.13",
-  "description": "A custom mux video element for React that Just Works™",
+  "version": "0.7.14",
+  "description": "A custom mux video element for React that Just Works\u2122",
   "main": "./dist/index.cjs.js",
   "module": "./dist/index.mjs",
   "exports": {
@@ -27,15 +27,15 @@
   "scripts": {
     "clean": "shx rm -rf dist/",
     "lint": "eslint src/ --ext .js,.jsx,.ts,.tsx",
-    "dev:cjs": "yarn build:cjs --watch=forever",
-    "dev:esm": "yarn build:esm --watch=forever",
-    "dev:types": "yarn build:types -w",
-    "dev": "npm-run-all --parallel dev:types dev:cjs dev:esm",
-    "build:cjs": "esbuild src/index.tsx --target=es2019 --bundle --sourcemap --metafile=./dist/cjs.json --format=cjs --outdir=dist --out-extension:.js=.cjs.js --external:react --external:prop-types --external:@mux/* --define:PLAYER_VERSION=\"'$npm_package_version'\"",
-    "build:esm": "esbuild src/index.tsx --target=es2019 --bundle --sourcemap --metafile=./dist/esm.json --format=esm --outdir=dist --out-extension:.js=.mjs --external:react --external:prop-types --external:@mux/* --define:PLAYER_VERSION=\"'$npm_package_version'\"",
-    "build:types": "tsc",
+    "dev:cjs": "node init && yarn build:cjs --watch=forever",
+    "dev:esm": "node init && yarn build:esm --watch=forever",
+    "dev:types": "node init && yarn build:types -w",
+    "dev": "node init && npm-run-all --parallel dev:types dev:cjs dev:esm",
+    "build:cjs": "node init && esbuild src/index.tsx --target=es2019 --bundle --sourcemap --metafile=./dist/cjs.json --format=cjs --outdir=dist --out-extension:.js=.cjs.js --external:react --external:prop-types --external:@mux/* --define:PLAYER_VERSION=\"'$npm_package_version'\"",
+    "build:esm": "node init && esbuild src/index.tsx --target=es2019 --bundle --sourcemap --metafile=./dist/esm.json --format=esm --outdir=dist --out-extension:.js=.mjs --external:react --external:prop-types --external:@mux/* --define:PLAYER_VERSION=\"'$npm_package_version'\"",
+    "build:types": "node init && tsc",
     "postbuild:types": "downlevel-dts ./dist/types ./dist/types-ts3.4",
-    "build": "npm-run-all --parallel 'build:cjs --minify' 'build:esm --minify'",
+    "build": "node init && npm-run-all --parallel 'build:cjs --minify' 'build:esm --minify'",
     "create-release-notes": "create-release-notes ./CHANGELOG.md",
     "publish-release": "../../scripts/publish.sh"
   },
@@ -53,7 +53,7 @@
     }
   },
   "dependencies": {
-    "@mux/playback-core": "0.18.3",
+    "@mux/playback-core": "0.18.4",
     "prop-types": "^15.7.2"
   },
   "devDependencies": {

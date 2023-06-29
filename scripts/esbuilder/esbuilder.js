@@ -2,6 +2,10 @@
 import path from 'path';
 import { build } from 'esbuild';
 import fs from 'fs';
+import { createRequire } from 'module';
+
+var require = createRequire(import.meta.url);
+var module = { exports: {} };
 
 const camelCase = (name) => {
   return name.replace(/[-_]([a-z])/g, ($0, $1) => $1.toUpperCase());
